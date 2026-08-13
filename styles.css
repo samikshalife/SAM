@@ -1,0 +1,462 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Outfit:wght@300;400;500;600;700&family=Great+Vibes&display=swap');
+
+:root {
+    --bg-dark: #0d0614;
+    --card-bg: rgba(255, 255, 255, 0.07);
+    --card-border: rgba(255, 182, 193, 0.2);
+    --primary-rose: #ff2a6d;
+    --accent-gold: #ffd166;
+    --pink-glow: rgba(255, 42, 109, 0.4);
+    --text-light: #ffffff;
+    --text-sub: #ffccd5;
+    --font-heading: 'Great Vibes', cursive;
+    --font-handwriting: 'Dancing Script', cursive;
+    --font-sans: 'Outfit', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-dark);
+    background-image: 
+        radial-gradient(circle at 15% 20%, rgba(255, 42, 109, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(199, 125, 255, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(80, 0, 40, 0.3) 0%, transparent 60%);
+    color: var(--text-light);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Background Canvas for Floating Hearts */
+#heartCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Navigation / Action bar */
+.top-bar {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    gap: 12px;
+    z-index: 100;
+}
+
+.icon-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(10px);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-family: var(--font-sans);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.icon-btn:hover {
+    background: rgba(255, 42, 109, 0.25);
+    border-color: var(--primary-rose);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px var(--pink-glow);
+}
+
+/* Main Container */
+.container {
+    width: 90%;
+    max-width: 650px;
+    margin: 40px auto;
+    z-index: 10;
+    text-align: center;
+    position: relative;
+}
+
+/* Email Card Box */
+.email-card {
+    background: rgba(20, 10, 30, 0.65);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    padding: 35px 25px;
+    box-shadow: 
+        0 15px 35px rgba(0, 0, 0, 0.5),
+        0 0 30px rgba(255, 42, 109, 0.15),
+        inset 0 1px 1px rgba(255, 255, 255, 0.2);
+    animation: fadeIn 1s ease-out;
+}
+
+/* Sender header info */
+.mail-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.15);
+}
+
+.avatar {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #ff2a6d, #ff758c);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    box-shadow: 0 0 15px var(--pink-glow);
+}
+
+.mail-info {
+    text-align: left;
+}
+
+.mail-info .subject {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+}
+
+.mail-info .from {
+    font-size: 0.85rem;
+    color: var(--text-sub);
+    opacity: 0.8;
+}
+
+/* Message Teaser */
+.teaser-text {
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: #ffe5ec;
+    margin: 15px 0 25px;
+    font-family: var(--font-handwriting);
+    letter-spacing: 1px;
+}
+
+/* Envelope Container with Interactive Glow */
+.envelope-wrapper {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    margin: 10px 0;
+}
+
+.envelope-wrapper:hover {
+    transform: scale(1.04) translateY(-5px);
+    box-shadow: 0 15px 40px var(--pink-glow);
+}
+
+.envelope-img {
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    display: block;
+    border-radius: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.click-badge {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, #ff2a6d, #ff527b);
+    color: white;
+    padding: 10px 22px;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+    box-shadow: 0 5px 20px rgba(255, 42, 109, 0.6);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    animation: pulseGlow 2s infinite;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.click-badge span {
+    font-size: 1.2rem;
+}
+
+/* Instructions footer in card */
+.card-footer-tip {
+    font-size: 0.85rem;
+    color: #ffb3c1;
+    margin-top: 20px;
+    opacity: 0.85;
+}
+
+/* MODAL POPUP (I LOVE YOU) */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 3, 18, 0.85);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.love-modal {
+    background: linear-gradient(145deg, rgba(35, 10, 45, 0.95), rgba(20, 5, 25, 0.95));
+    border: 2px solid rgba(255, 105, 180, 0.4);
+    border-radius: 30px;
+    padding: 45px 35px;
+    width: 90%;
+    max-width: 540px;
+    text-align: center;
+    position: relative;
+    transform: scale(0.7) translateY(30px);
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.7),
+        0 0 50px rgba(255, 42, 109, 0.4),
+        inset 0 0 20px rgba(255, 255, 255, 0.05);
+}
+
+.modal-overlay.active .love-modal {
+    transform: scale(1) translateY(0);
+}
+
+.close-btn {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: #fff;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.close-btn:hover {
+    background: var(--primary-rose);
+    transform: rotate(90deg);
+}
+
+/* Big Animated Heart Icon */
+.big-heart {
+    font-size: 4rem;
+    margin-bottom: 10px;
+    display: inline-block;
+    animation: heartBeat 1.3s infinite ease-in-out;
+    filter: drop-shadow(0 0 20px rgba(255, 42, 109, 0.8));
+}
+
+/* Title I LOVE YOU */
+.love-title {
+    font-family: var(--font-heading);
+    font-size: 3.8rem;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3, #ffd166);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 15px;
+    line-height: 1.1;
+    filter: drop-shadow(0 2px 10px rgba(255, 42, 109, 0.3));
+}
+
+/* Romantic Letter Text */
+.love-message {
+    font-family: var(--font-handwriting);
+    font-size: 1.5rem;
+    color: #fff0f3;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    max-height: 200px;
+    overflow-y: auto;
+    padding: 0 10px;
+}
+
+.love-message::-webkit-scrollbar {
+    width: 4px;
+}
+.love-message::-webkit-scrollbar-thumb {
+    background: var(--primary-rose);
+    border-radius: 4px;
+}
+
+/* Action Buttons */
+.modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    position: relative;
+    min-height: 50px;
+}
+
+.btn-yes {
+    background: linear-gradient(135deg, #ff2a6d, #ff527b);
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 14px 32px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 5px 25px rgba(255, 42, 109, 0.5);
+    transition: all 0.3s ease;
+    font-family: var(--font-sans);
+}
+
+.btn-yes:hover {
+    transform: scale(1.08);
+    box-shadow: 0 8px 30px rgba(255, 42, 109, 0.8);
+}
+
+.btn-no {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ccc;
+    font-size: 1.1rem;
+    font-weight: 500;
+    padding: 14px 28px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.2s ease;
+    font-family: var(--font-sans);
+    position: relative;
+}
+
+/* Customizer Drawer Modal */
+.custom-modal-body {
+    text-align: left;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--text-sub);
+    margin-bottom: 6px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    color: #fff;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    outline: none;
+    transition: 0.3s;
+}
+
+.form-control:focus {
+    border-color: var(--primary-rose);
+    box-shadow: 0 0 10px var(--pink-glow);
+}
+
+textarea.form-control {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.share-link-box {
+    margin-top: 15px;
+    padding: 12px;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 10px;
+    font-size: 0.85rem;
+    word-break: break-all;
+    border: 1px dashed rgba(255, 42, 109, 0.4);
+    color: var(--accent-gold);
+}
+
+/* Celebration Overlay */
+.celebrate-box {
+    display: none;
+    animation: fadeIn 0.5s ease-in;
+}
+
+.celebrate-box h2 {
+    font-family: var(--font-heading);
+    font-size: 3.5rem;
+    color: #ffd166;
+    margin-bottom: 10px;
+}
+
+.celebrate-box p {
+    font-size: 1.2rem;
+    color: #fff;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseGlow {
+    0% { box-shadow: 0 0 15px rgba(255, 42, 109, 0.5); transform: translateX(-50%) scale(1); }
+    50% { box-shadow: 0 0 30px rgba(255, 42, 109, 0.9); transform: translateX(-50%) scale(1.05); }
+    100% { box-shadow: 0 0 15px rgba(255, 42, 109, 0.5); transform: translateX(-50%) scale(1); }
+}
+
+@keyframes heartBeat {
+    0% { transform: scale(1); }
+    14% { transform: scale(1.2); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.2); }
+    70% { transform: scale(1); }
+}
+
+/* Responsive adjust */
+@media (max-width: 480px) {
+    .love-title { font-size: 2.8rem; }
+    .teaser-text { font-size: 1.2rem; }
+    .email-card { padding: 25px 18px; }
+    .love-modal { padding: 35px 20px; }
+}

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I Have Something Special For You... 💌</title>
+    <meta name="description" content="A romantic interactive love letter surprise email app.">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Background Animated Canvas -->
+    <canvas id="heartCanvas"></canvas>
+
+    <!-- Top Action Buttons -->
+    <div class="top-bar">
+        <button id="musicBtn" class="icon-btn">🎶 Play Music</button>
+        <button id="customizeBtn" class="icon-btn">✏️ Customize</button>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Interactive Email Inbox Card -->
+        <div class="email-card">
+            <!-- Mail Sender Header -->
+            <div class="mail-header">
+                <div class="avatar">💌</div>
+                <div class="mail-info">
+                    <div class="subject">Special Message Received</div>
+                    <div class="from">From: Someone who cares about you ❤️</div>
+                </div>
+            </div>
+
+            <!-- Teaser Message -->
+            <div class="teaser-text">
+                "I have something special for you..." ✨
+            </div>
+
+            <!-- Clickable Romantic Envelope Image -->
+            <div id="envelopeBtn" class="envelope-wrapper">
+                <img src="romantic_envelope.jpg" alt="Romantic Love Letter Envelope" class="envelope-img">
+                <div class="click-badge">
+                    <span>💌</span> Click To Open Mail!
+                </div>
+            </div>
+
+            <div class="card-footer-tip">
+                (Tap on the envelope image above to unlock your secret love letter!)
+            </div>
+        </div>
+    </div>
+
+    <!-- POPUP MODAL (I LOVE YOU) -->
+    <div id="loveModal" class="modal-overlay">
+        <div class="love-modal">
+            <button id="closeModal" class="close-btn">&times;</button>
+            
+            <div id="modalMainContent">
+                <div class="big-heart">💖</div>
+                <h1 class="love-title">I LOVE YOU!</h1>
+                <p id="loveMessageDisplay" class="love-message">
+                    Dear <span id="recipientNameDisplay">My Love</span>,<br>
+                    From the moment you walked into my life, everything became brighter and more beautiful. You have a special place in my heart that no one else could ever fill.
+                </p>
+
+                <div class="modal-actions">
+                    <button id="btnYes" class="btn-yes">I Love You Too! ❤️</button>
+                    <button id="btnNo" class="btn-no">No 🙈</button>
+                </div>
+            </div>
+
+            <!-- Celebratory Content (On Yes Click) -->
+            <div id="celebrateBox" class="celebrate-box">
+                <div class="big-heart">🎉👩‍❤️‍👨✨</div>
+                <h2>You Made My Day!</h2>
+                <p>Forever & Always Yours ❤️<br>Sending you endless hugs and kisses!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- CUSTOMIZER DRAWER MODAL -->
+    <div id="customizerModal" class="modal-overlay">
+        <div class="love-modal custom-modal-body">
+            <button id="closeCustomizer" class="close-btn">&times;</button>
+            <h2 style="font-family: var(--font-handwriting); font-size: 2.2rem; color: var(--accent-gold); margin-bottom: 20px;">
+                Customize Your Love Mail 💌
+            </h2>
+            
+            <form id="customForm" onsubmit="event.preventDefault();">
+                <div class="form-group">
+                    <label for="customNameInput">Name of your partner/crush:</label>
+                    <input type="text" id="customNameInput" class="form-control" placeholder="e.g. Priya / Rahul / My Sweetheart">
+                </div>
+
+                <div class="form-group">
+                    <label for="customMsgInput">Your Personal Romantic Message:</label>
+                    <textarea id="customMsgInput" class="form-control" placeholder="Write your heartfelt message here..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Shareable Personalized Link:</label>
+                    <div id="generatedLinkBox" class="share-link-box">Generating link...</div>
+                    <button id="copyLinkBtn" type="button" class="btn-yes" style="margin-top: 10px; width: 100%;">
+                        📋 Copy Share Link
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
