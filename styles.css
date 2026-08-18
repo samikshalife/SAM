@@ -1,16 +1,16 @@
-@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Outfit:wght@300;400;500;600;700&family=Great+Vibes&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Outfit:wght@300;400;500;600;700&family=Fredoka:wght@500;600&display=swap');
 
 :root {
-    --bg-dark: #0d0614;
+    --bg-dark: #0f172a;
     --card-bg: rgba(255, 255, 255, 0.07);
-    --card-border: rgba(255, 182, 193, 0.2);
-    --primary-rose: #ff2a6d;
+    --card-border: rgba(0, 168, 255, 0.2);
+    --primary-color: #00a8ff;
     --accent-gold: #ffd166;
-    --pink-glow: rgba(255, 42, 109, 0.4);
+    --primary-glow: rgba(0, 168, 255, 0.4);
     --text-light: #ffffff;
-    --text-sub: #ffccd5;
-    --font-heading: 'Great Vibes', cursive;
-    --font-handwriting: 'Dancing Script', cursive;
+    --text-sub: #b2bec3;
+    --font-heading: 'Fredoka', sans-serif;
+    --font-handwriting: 'Caveat', cursive;
     --font-sans: 'Outfit', sans-serif;
 }
 
@@ -24,9 +24,9 @@ body {
     font-family: var(--font-sans);
     background-color: var(--bg-dark);
     background-image: 
-        radial-gradient(circle at 15% 20%, rgba(255, 42, 109, 0.15) 0%, transparent 40%),
-        radial-gradient(circle at 85% 80%, rgba(199, 125, 255, 0.15) 0%, transparent 40%),
-        radial-gradient(circle at 50% 50%, rgba(80, 0, 40, 0.3) 0%, transparent 60%);
+        radial-gradient(circle at 15% 20%, rgba(0, 168, 255, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(0, 210, 211, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(0, 50, 100, 0.3) 0%, transparent 60%);
     color: var(--text-light);
     min-height: 100vh;
     display: flex;
@@ -37,7 +37,7 @@ body {
     position: relative;
 }
 
-/* Background Canvas for Floating Hearts */
+/* Background Canvas for Floating Balloons */
 #heartCanvas {
     position: fixed;
     top: 0;
@@ -76,10 +76,10 @@ body {
 }
 
 .icon-btn:hover {
-    background: rgba(255, 42, 109, 0.25);
-    border-color: var(--primary-rose);
+    background: rgba(0, 168, 255, 0.25);
+    border-color: var(--primary-color);
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px var(--pink-glow);
+    box-shadow: 0 6px 20px var(--primary-glow);
 }
 
 /* Main Container */
@@ -94,7 +94,7 @@ body {
 
 /* Email Card Box */
 .email-card {
-    background: rgba(20, 10, 30, 0.65);
+    background: rgba(15, 23, 42, 0.65);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border: 1px solid var(--card-border);
@@ -102,7 +102,7 @@ body {
     padding: 35px 25px;
     box-shadow: 
         0 15px 35px rgba(0, 0, 0, 0.5),
-        0 0 30px rgba(255, 42, 109, 0.15),
+        0 0 30px rgba(0, 168, 255, 0.15),
         inset 0 1px 1px rgba(255, 255, 255, 0.2);
     animation: fadeIn 1s ease-out;
 }
@@ -121,13 +121,13 @@ body {
 .avatar {
     width: 48px;
     height: 48px;
-    background: linear-gradient(135deg, #ff2a6d, #ff758c);
+    background: linear-gradient(135deg, #00a8ff, #00d2d3);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 1.4rem;
-    box-shadow: 0 0 15px var(--pink-glow);
+    box-shadow: 0 0 15px var(--primary-glow);
 }
 
 .mail-info {
@@ -151,7 +151,7 @@ body {
 .teaser-text {
     font-size: 1.4rem;
     font-weight: 500;
-    color: #ffe5ec;
+    color: #e0f7fa;
     margin: 15px 0 25px;
     font-family: var(--font-handwriting);
     letter-spacing: 1px;
@@ -171,16 +171,130 @@ body {
 
 .envelope-wrapper:hover {
     transform: scale(1.04) translateY(-5px);
-    box-shadow: 0 15px 40px var(--pink-glow);
+    box-shadow: 0 15px 40px var(--primary-glow);
 }
 
-.envelope-img {
-    width: 100%;
-    max-width: 420px;
-    height: auto;
-    display: block;
-    border-radius: 20px;
-    border: 2px solid rgba(255, 255, 255, 0.2);
+.css-envelope {
+    width: 380px;
+    max-width: 100%;
+    height: 250px;
+    background: #e2e8f0;
+    position: relative;
+    border-radius: 10px;
+    box-shadow: inset 0 0 40px rgba(0,0,0,0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    overflow: hidden;
+}
+
+/* The folded flaps of the envelope */
+.css-envelope::before, .css-envelope::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 0;
+}
+
+/* Bottom flap */
+.css-envelope::before {
+    bottom: 0;
+    left: 0;
+    border-left: 210px solid transparent;
+    border-right: 210px solid transparent;
+    border-bottom: 125px solid #cbd5e1;
+    z-index: 2;
+}
+
+/* Side flaps */
+.css-envelope::after {
+    top: 0;
+    left: 0;
+    border-top: 125px solid transparent;
+    border-bottom: 125px solid transparent;
+    border-left: 210px solid #cbd5e1;
+    border-right: 210px solid #cbd5e1;
+    z-index: 1;
+}
+
+/* Top opening flap */
+.css-envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 210px solid transparent;
+    border-right: 210px solid transparent;
+    border-top: 130px solid #f8fafc;
+    z-index: 4;
+    transform-origin: top;
+    transition: transform 0.5s ease;
+    filter: drop-shadow(0 5px 5px rgba(0,0,0,0.1));
+}
+
+.envelope-wrapper:hover .css-envelope-flap {
+    transform: rotateX(20deg);
+}
+
+.css-envelope-text {
+    position: absolute;
+    z-index: 5;
+    font-family: var(--font-handwriting);
+    font-size: 2.2rem;
+    color: #475569;
+    top: 55%;
+    transform: translateY(-50%) rotate(-5deg);
+    text-shadow: 1px 1px 0px rgba(255,255,255,0.8);
+    pointer-events: none;
+}
+
+.wax-seal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 50px;
+    height: 50px;
+    background: radial-gradient(circle at 30% 30%, #ff4757, #ff6b81);
+    border-radius: 50%;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 
+        0 4px 6px rgba(0,0,0,0.3),
+        inset 0 -2px 4px rgba(0,0,0,0.2),
+        inset 0 2px 4px rgba(255,255,255,0.4);
+    font-size: 1.2rem;
+    border: 2px solid #ff4757;
+}
+
+@media (max-width: 480px) {
+    .css-envelope {
+        width: 300px;
+        max-width: 100%;
+        height: 180px;
+    }
+    .css-envelope::before {
+        border-left: 150px solid transparent;
+        border-right: 150px solid transparent;
+        border-bottom: 90px solid #cbd5e1;
+    }
+    .css-envelope::after {
+        border-top: 90px solid transparent;
+        border-bottom: 90px solid transparent;
+        border-left: 150px solid #cbd5e1;
+        border-right: 150px solid #cbd5e1;
+    }
+    .css-envelope-flap {
+        border-left: 150px solid transparent;
+        border-right: 150px solid transparent;
+        border-top: 95px solid #f8fafc;
+    }
+    .css-envelope-text { font-size: 1.8rem; }
+    .wax-seal { width: 40px; height: 40px; font-size: 1rem; }
 }
 
 .click-badge {
@@ -188,14 +302,14 @@ body {
     bottom: 20px;
     left: 50%;
     transform: translateX(-50%);
-    background: linear-gradient(135deg, #ff2a6d, #ff527b);
+    background: linear-gradient(135deg, #00a8ff, #00d2d3);
     color: white;
     padding: 10px 22px;
     border-radius: 25px;
     font-weight: 600;
     font-size: 0.95rem;
     letter-spacing: 0.5px;
-    box-shadow: 0 5px 20px rgba(255, 42, 109, 0.6);
+    box-shadow: 0 5px 20px rgba(0, 168, 255, 0.6);
     display: flex;
     align-items: center;
     gap: 8px;
@@ -211,19 +325,19 @@ body {
 /* Instructions footer in card */
 .card-footer-tip {
     font-size: 0.85rem;
-    color: #ffb3c1;
+    color: #81ecec;
     margin-top: 20px;
     opacity: 0.85;
 }
 
-/* MODAL POPUP (I LOVE YOU) */
+/* MODAL POPUP */
 .modal-overlay {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(10, 3, 18, 0.85);
+    background: rgba(10, 15, 30, 0.85);
     backdrop-filter: blur(15px);
     -webkit-backdrop-filter: blur(15px);
     display: flex;
@@ -241,8 +355,8 @@ body {
 }
 
 .love-modal {
-    background: linear-gradient(145deg, rgba(35, 10, 45, 0.95), rgba(20, 5, 25, 0.95));
-    border: 2px solid rgba(255, 105, 180, 0.4);
+    background: linear-gradient(145deg, rgba(15, 30, 50, 0.95), rgba(10, 20, 35, 0.95));
+    border: 2px solid rgba(0, 168, 255, 0.4);
     border-radius: 30px;
     padding: 45px 35px;
     width: 90%;
@@ -253,7 +367,7 @@ body {
     transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
     box-shadow: 
         0 20px 60px rgba(0, 0, 0, 0.7),
-        0 0 50px rgba(255, 42, 109, 0.4),
+        0 0 50px rgba(0, 168, 255, 0.4),
         inset 0 0 20px rgba(255, 255, 255, 0.05);
 }
 
@@ -277,36 +391,36 @@ body {
 }
 
 .close-btn:hover {
-    background: var(--primary-rose);
+    background: var(--primary-color);
     transform: rotate(90deg);
 }
 
-/* Big Animated Heart Icon */
+/* Big Animated Icon */
 .big-heart {
     font-size: 4rem;
     margin-bottom: 10px;
     display: inline-block;
-    animation: heartBeat 1.3s infinite ease-in-out;
-    filter: drop-shadow(0 0 20px rgba(255, 42, 109, 0.8));
+    animation: bounceIcon 2s infinite ease-in-out;
+    filter: drop-shadow(0 0 20px rgba(0, 168, 255, 0.8));
 }
 
-/* Title I LOVE YOU */
+/* Title */
 .love-title {
     font-family: var(--font-heading);
-    font-size: 3.8rem;
-    background: linear-gradient(135deg, #ff758c, #ff7eb3, #ffd166);
+    font-size: 3.5rem;
+    background: linear-gradient(135deg, #00a8ff, #00d2d3, #ffd166);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     margin-bottom: 15px;
     line-height: 1.1;
-    filter: drop-shadow(0 2px 10px rgba(255, 42, 109, 0.3));
+    filter: drop-shadow(0 2px 10px rgba(0, 168, 255, 0.3));
 }
 
-/* Romantic Letter Text */
+/* Letter Text */
 .love-message {
     font-family: var(--font-handwriting);
-    font-size: 1.5rem;
-    color: #fff0f3;
+    font-size: 1.6rem;
+    color: #e0f7fa;
     line-height: 1.6;
     margin-bottom: 30px;
     text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
@@ -319,7 +433,7 @@ body {
     width: 4px;
 }
 .love-message::-webkit-scrollbar-thumb {
-    background: var(--primary-rose);
+    background: var(--primary-color);
     border-radius: 4px;
 }
 
@@ -333,7 +447,7 @@ body {
 }
 
 .btn-yes {
-    background: linear-gradient(135deg, #ff2a6d, #ff527b);
+    background: linear-gradient(135deg, #00a8ff, #00d2d3);
     color: #fff;
     font-size: 1.1rem;
     font-weight: 600;
@@ -341,28 +455,14 @@ body {
     border: none;
     border-radius: 30px;
     cursor: pointer;
-    box-shadow: 0 5px 25px rgba(255, 42, 109, 0.5);
+    box-shadow: 0 5px 25px rgba(0, 168, 255, 0.5);
     transition: all 0.3s ease;
     font-family: var(--font-sans);
 }
 
 .btn-yes:hover {
     transform: scale(1.08);
-    box-shadow: 0 8px 30px rgba(255, 42, 109, 0.8);
-}
-
-.btn-no {
-    background: rgba(255, 255, 255, 0.1);
-    color: #ccc;
-    font-size: 1.1rem;
-    font-weight: 500;
-    padding: 14px 28px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 30px;
-    cursor: pointer;
-    transition: 0.2s ease;
-    font-family: var(--font-sans);
-    position: relative;
+    box-shadow: 0 8px 30px rgba(0, 168, 255, 0.8);
 }
 
 /* Customizer Drawer Modal */
@@ -395,8 +495,8 @@ body {
 }
 
 .form-control:focus {
-    border-color: var(--primary-rose);
-    box-shadow: 0 0 10px var(--pink-glow);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 10px var(--primary-glow);
 }
 
 textarea.form-control {
@@ -411,7 +511,7 @@ textarea.form-control {
     border-radius: 10px;
     font-size: 0.85rem;
     word-break: break-all;
-    border: 1px dashed rgba(255, 42, 109, 0.4);
+    border: 1px dashed rgba(0, 168, 255, 0.4);
     color: var(--accent-gold);
 }
 
@@ -423,7 +523,7 @@ textarea.form-control {
 
 .celebrate-box h2 {
     font-family: var(--font-heading);
-    font-size: 3.5rem;
+    font-size: 3.2rem;
     color: #ffd166;
     margin-bottom: 10px;
 }
@@ -440,23 +540,30 @@ textarea.form-control {
 }
 
 @keyframes pulseGlow {
-    0% { box-shadow: 0 0 15px rgba(255, 42, 109, 0.5); transform: translateX(-50%) scale(1); }
-    50% { box-shadow: 0 0 30px rgba(255, 42, 109, 0.9); transform: translateX(-50%) scale(1.05); }
-    100% { box-shadow: 0 0 15px rgba(255, 42, 109, 0.5); transform: translateX(-50%) scale(1); }
+    0% { box-shadow: 0 0 15px rgba(0, 168, 255, 0.5); transform: translateX(-50%) scale(1); }
+    50% { box-shadow: 0 0 30px rgba(0, 168, 255, 0.9); transform: translateX(-50%) scale(1.05); }
+    100% { box-shadow: 0 0 15px rgba(0, 168, 255, 0.5); transform: translateX(-50%) scale(1); }
 }
 
-@keyframes heartBeat {
-    0% { transform: scale(1); }
-    14% { transform: scale(1.2); }
-    28% { transform: scale(1); }
-    42% { transform: scale(1.2); }
-    70% { transform: scale(1); }
+@keyframes bounceIcon {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
 }
 
 /* Responsive adjust */
 @media (max-width: 480px) {
-    .love-title { font-size: 2.8rem; }
-    .teaser-text { font-size: 1.2rem; }
-    .email-card { padding: 25px 18px; }
-    .love-modal { padding: 35px 20px; }
+    .top-bar {
+        top: auto;
+        bottom: 20px;
+        right: 50%;
+        transform: translateX(50%);
+        width: max-content;
+    }
+    .love-title { font-size: 2.2rem; }
+    .teaser-text { font-size: 1.1rem; }
+    .email-card { padding: 20px 15px; margin-bottom: 60px; }
+    .love-modal { padding: 25px 15px; }
+    .big-heart { font-size: 3rem; }
+    .love-message { font-size: 1.3rem; }
+    .btn-yes { padding: 12px 24px; font-size: 1rem; }
 }

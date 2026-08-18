@@ -1,4 +1,4 @@
-// JavaScript interactive features for Love Mail App
+// JavaScript interactive features for Birthday Mail App
 
 document.addEventListener('DOMContentLoaded', () => {
     // DOM Elements
@@ -6,7 +6,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const loveModal = document.getElementById('loveModal');
     const closeModal = document.getElementById('closeModal');
     const btnYes = document.getElementById('btnYes');
-    const btnNo = document.getElementById('btnNo');
     const modalMainContent = document.getElementById('modalMainContent');
     const celebrateBox = document.getElementById('celebrateBox');
     
@@ -41,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
         customMsgInput.value = paramMsg;
     }
 
-    // 1. FLOATING HEARTS CANVAS ANIMATION
+    // 1. FLOATING HEARTS (CONVERTED TO BALLOONS/CIRCLES FOR BIRTHDAY)
     const canvas = document.getElementById('heartCanvas');
     const ctx = canvas.getContext('2d');
     let width = canvas.width = window.innerWidth;
@@ -52,25 +51,22 @@ document.addEventListener('DOMContentLoaded', () => {
         height = canvas.height = window.innerHeight;
     });
 
-    class Heart {
+    class Balloon {
         constructor() {
             this.reset();
         }
         reset() {
             this.x = Math.random() * width;
             this.y = height + Math.random() * 100;
-            this.size = Math.random() * 14 + 10;
+            this.size = Math.random() * 15 + 10;
             this.speedY = Math.random() * 1.5 + 0.5;
             this.speedX = Math.sin(Math.random() * Math.PI) * 0.5;
             this.opacity = Math.random() * 0.6 + 0.2;
-            this.color = `hsl(${Math.random() * 30 + 340}, 100%, ${Math.random() * 20 + 65}%)`;
-            this.rotation = Math.random() * Math.PI;
-            this.rotSpeed = (Math.random() - 0.5) * 0.02;
+            this.color = `hsl(${Math.random() * 360}, 80%, 60%)`;
         }
         update() {
             this.y -= this.speedY;
             this.x += this.speedX;
-            this.rotation += this.rotSpeed;
             if (this.y < -30) {
                 this.reset();
             }
@@ -78,38 +74,31 @@ document.addEventListener('DOMContentLoaded', () => {
         draw() {
             ctx.save();
             ctx.translate(this.x, this.y);
-            ctx.rotate(this.rotation);
             ctx.globalAlpha = this.opacity;
             ctx.fillStyle = this.color;
             
-            // Draw Heart Shape
+            // Draw Balloon/Circle Shape
             ctx.beginPath();
-            const topCurveHeight = this.size * 0.3;
-            ctx.moveTo(0, topCurveHeight);
-            ctx.bezierCurveTo(0, 0, -this.size / 2, 0, -this.size / 2, topCurveHeight);
-            ctx.bezierCurveTo(-this.size / 2, (this.size + topCurveHeight) / 2, 0, this.size, 0, this.size);
-            ctx.bezierCurveTo(0, this.size, this.size / 2, (this.size + topCurveHeight) / 2, this.size / 2, topCurveHeight);
-            ctx.bezierCurveTo(this.size / 2, 0, 0, 0, 0, topCurveHeight);
-            ctx.closePath();
+            ctx.arc(0, 0, this.size, 0, Math.PI * 2);
             ctx.fill();
             ctx.restore();
         }
     }
 
-    const hearts = Array.from({ length: 35 }, () => new Heart());
+    const balloons = Array.from({ length: 40 }, () => new Balloon());
 
-    function animateHearts() {
+    function animateBalloons() {
         ctx.clearRect(0, 0, width, height);
-        hearts.forEach(h => {
-            h.update();
-            h.draw();
+        balloons.forEach(b => {
+            b.update();
+            b.draw();
         });
-        requestAnimationFrame(animateHearts);
+        requestAnimationFrame(animateBalloons);
     }
-    animateHearts();
+    animateBalloons();
 
-    // 2. ROMANTIC MUSIC SYNTH (Web Audio API)
-    function playRomanticChime() {
+    // 2. HAPPY MUSIC SYNTH (Web Audio API)
+    function playHappyChime() {
         if (!audioContext) {
             audioContext = new (window.AudioContext || window.webkitAudioContext)();
         }
@@ -144,7 +133,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 400);
     }
 
-    function stopRomanticChime() {
+    function stopHappyChime() {
         if (musicInterval) {
             clearInterval(musicInterval);
             musicInterval = null;
@@ -154,11 +143,11 @@ document.addEventListener('DOMContentLoaded', () => {
     musicBtn.addEventListener('click', () => {
         isPlayingMusic = !isPlayingMusic;
         if (isPlayingMusic) {
-            playRomanticChime();
+            playHappyChime();
             musicBtn.innerHTML = '🎵 Music: ON';
             musicBtn.style.background = 'rgba(255, 42, 109, 0.4)';
         } else {
-            stopRomanticChime();
+            stopHappyChime();
             musicBtn.innerHTML = '🎶 Play Music';
             musicBtn.style.background = 'rgba(255, 255, 255, 0.1)';
         }
@@ -169,7 +158,7 @@ document.addEventListener('DOMContentLoaded', () => {
         loveModal.classList.add('active');
         if (!isPlayingMusic) {
             isPlayingMusic = true;
-            playRomanticChime();
+            playHappyChime();
             musicBtn.innerHTML = '🎵 Music: ON';
             musicBtn.style.background = 'rgba(255, 42, 109, 0.4)';
         }
@@ -180,28 +169,7 @@ document.addEventListener('DOMContentLoaded', () => {
         loveModal.classList.remove('active');
     });
 
-    // 4. EVASIVE "NO" BUTTON (Playfully runs away)
-    btnNo.addEventListener('mouseover', moveNoButton);
-    btnNo.addEventListener('touchstart', (e) => {
-        e.preventDefault();
-        moveNoButton();
-    });
-
-    function moveNoButton() {
-        const modalRect = loveModal.getBoundingClientRect();
-        const btnRect = btnNo.getBoundingClientRect();
-
-        const maxX = modalRect.width - btnRect.width - 40;
-        const maxY = modalRect.height - btnRect.height - 40;
-
-        const randomX = (Math.random() - 0.5) * 200;
-        const randomY = (Math.random() - 0.5) * 100;
-
-        btnNo.style.position = 'relative';
-        btnNo.style.transform = `translate(${randomX}px, ${randomY}px)`;
-    }
-
-    // 5. CLICK "YES" -> CELEBRATION
+    // 5. CLICK "THANK YOU" -> CELEBRATION
     btnYes.addEventListener('click', () => {
         modalMainContent.style.display = 'none';
         celebrateBox.style.display = 'block';
@@ -263,8 +231,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     customForm.addEventListener('input', () => {
-        recipientNameDisplay.textContent = customNameInput.value || 'My Love';
-        loveMessageDisplay.textContent = customMsgInput.value || 'You make my world brighter every day...';
+        recipientNameDisplay.textContent = customNameInput.value || 'Student';
+        loveMessageDisplay.textContent = customMsgInput.value || 'Happy birthday! Keep shining bright and never lose your curiosity. I am incredibly proud to be your teacher.';
         updateShareLink();
     });
 
