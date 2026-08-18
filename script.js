@@ -231,7 +231,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     customForm.addEventListener('input', () => {
-        recipientNameDisplay.textContent = customNameInput.value || 'Student';
+        recipientNameDisplay.textContent = customNameInput.value || 'Pritam';
         loveMessageDisplay.textContent = customMsgInput.value || 'Happy birthday! Keep shining bright and never lose your curiosity. I am incredibly proud to be your teacher.';
         updateShareLink();
     });
